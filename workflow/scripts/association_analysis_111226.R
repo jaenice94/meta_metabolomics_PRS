@@ -177,7 +177,7 @@ run_gee_timed <- function(formula, data, id_col, family, timeout_sec = 120, labe
     tryCatch({
       fml <- as.formula(paste(formula_str, collapse = " "))
       fam <- if (family_str == "gaussian") gaussian else binomial
-      id  <- data[[id_col]]
+      id <- as.integer(factor(data[[id_col]])) #changed to work on both numerical / alphanumerical identifiers
       geepack::geeglm(fml, data = data, id = id,
                       family = fam, corstr = "exchangeable")
     }, error = function(e) {
