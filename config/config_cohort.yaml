@@ -5,7 +5,7 @@ general:
   #genotype information/file locations
   cohort: "PsyCourse_MimicSS" #cohort identifier
   platform: "custom" #metabolomics platform used, e.g. "custom", "metabolon", "biocrates", "nightingale", "nmr"
-  genotype_format: "plink2" #"plink1" / "plink2" - currently only plink1 files in bgen/bim/fam format or plink2 files in pgen/pvar/psam format are supported
+  genotype_format: "plink2" #"plink1" / "plink2" - currently only plink1 files in bed/bim/fam format or plink2 files in pgen/pvar/psam format are supported
   genotype_layout: "chromosome_split" #"chromosome_split" / "genomewide" - currently split by chromosome, or genome-wide combined plink1/plink2 files are supported
 
   genotype_prefix: "genotype_dir/chr{chr}_maf0.01" #contains directory + prefix and in case of chromosome split use {chr} specifies chr number, e.g. "genotype_dir/chr{chr}", with no file-ending
