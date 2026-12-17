@@ -8,3 +8,4 @@ dependencies:
   - r-data.table
   - r-r.utils
   - r-dplyr
+  - r-geepack
