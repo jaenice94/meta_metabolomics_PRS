@@ -185,7 +185,7 @@ snakemake \
   --use-conda \
   --conda-frontend conda \
   --latency-wait 60 \
-  --cores 8 \
+  --cores "$SLURM_CPUS_PER_TASK" \
   --keep-incomplete \
   --printshellcmds \
   --rerun-incomplete
