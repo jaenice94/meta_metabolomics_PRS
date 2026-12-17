@@ -10,5 +10,5 @@
 #stat_type: type of statistic provided in stat_col; must be SE or P (SE preferred);;
 #;;
 phenotype;sst_file;n_gwas;snp_col;effect_allele_col;other_allele_col;effect_col;effect_type;stat_col;stat_type
-bip4;path/bip4_cs.txt;150000;SNP;A1;A2;OR;OR;P;P
-ptsd;path/PTSD_2024_cs.txt;641000;SNP;A1;A2;BETA;BETA;P;P
+bip_2024;path/bip4_cs.txt;150000;SNP;A1;A2;OR;OR;P;P
+ptsd_2024;path/PTSD_2024_cs.txt;641000;SNP;A1;A2;BETA;BETA;P;P
