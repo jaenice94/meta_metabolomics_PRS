@@ -82,17 +82,21 @@ Metadata file contains IID and all covariates to be used in the PRS-association 
 | PS_4 | 2 | NA | 88 | 
 
 Note: Sample IID must correspond to IID in genotype and metabolite files. Ensure missing values are encoded as NA. 
+This pipeline requires: sex, age, bmi, genetic PC1-5
   
 ## 3. Configure pipeline files: 
 
 ### GWAS samplesheet:
 
+please use effective sample size if possible and leave-one-out GWAS 
+name phenotype as gwas_year
+
 csv/gwas_list.csv is a ;-separated file that contains per row one GWAS phenotype for which a PRS will be calculated. See csv/gwas_list.csv for example and column input information. 
 
 | phenotype | sst_file | n_gwas | snp_col | effect_allele_col | other_allele_col | effect_col | effect_type | stat_col | stat_type |
 |--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|
-| bip4 | ~/bipolar_gwas.txt | 150000 | SNP | A1 | A2 | OR | OR | P | P |
-| ptsd | ~/ptsd_gwas.txt | 641000 | SNP | A1 | A2 | BETA | BETA | P | P |
+| bip_2024 | ~/bipolar_gwas.txt | 150000 | SNP | A1 | A2 | OR | OR | P | P |
+| ptsd_2024 | ~/ptsd_gwas.txt | 641000 | SNP | A1 | A2 | BETA | BETA | P | P |
 
 
 ### Cohort configuration:
@@ -200,7 +204,7 @@ If the previous snakemake run was interrupted, Snakemake will report that the wo
 ```{bash}
 SAMPLESHEET="csv/gwas_list.csv" 
 CONFIGFILE="config/config_cohort.yaml" 
-SNAKEFILE="workflow/snakemake_harmonised.smk" 
+SNAKEFILE="workflow/snakemake_111226.smk" 
 
 snakemake -s "$SNAKEFILE" --configfile "$CONFIGFILE" --config "samplesheet=$SAMPLESHEET" --unlock --cores 1
 ```
@@ -208,7 +212,7 @@ snakemake -s "$SNAKEFILE" --configfile "$CONFIGFILE" --config "samplesheet=$SAMP
 ```
 meta_metabolomics_PRS
 ├──workflow
-│  └──snakemake_harmonised.smk #snakemake pipeline which contains all scripts and rules
+│  └──snakemake_111226.smk #snakemake pipeline which contains all scripts and rules
 │  └──envs #enviroment.yamls required
 │        └──prscs.yaml
 │        └──r_base.yaml
@@ -217,8 +221,8 @@ meta_metabolomics_PRS
 │  └──scripts #contains necessary R-scripts
 │        └──format_GWAS.R #extract columns and format for PRS-CS, no filtering.
 │        └──harmonise_bim_hm3.R #extract variants that are in hm3, orient alleles in standardised way to hm3
-│        └──sum_scores_p12.R #combine scores from per chr scoring files 
-│        └──prs_metabolite_associations_p12.R #test association of metabolite ~ PRS + covars
+│        └──sum_scores_111226.R #combine scores from per chr scoring files 
+│        └──association_analysis_111226.R #test association of metabolite ~ PRS + covars
 ├──PRScs/ #PRScs scripts cloned from https://github.com/getian107/PRScs
 │        └──PRScs.py
 ├──config #config files
