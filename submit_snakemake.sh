@@ -14,7 +14,7 @@
 SAMPLESHEET="csv/gwas_list.csv" #updated with your paths
 CONFIGFILE="config/config_cohort.yaml" #updated with your paths
 
-SNAKEFILE="workflow/snakemake_harmonised.smk" #keep
+SNAKEFILE="workflow/snakemake_111226.smk" #keep
 
 if [[ ! -f "$SAMPLESHEET" ]]; then
   echo "ERROR: Samplesheet does not exist: $SAMPLESHEET"
@@ -36,7 +36,7 @@ snakemake \
   --use-conda \
   --conda-frontend conda \
   --latency-wait 60 \
-  --cores 8 \
+  --cores "$SLURM_CPUS_PER_TASK" \
   --keep-incomplete \
   --printshellcmds \
   --rerun-incomplete
