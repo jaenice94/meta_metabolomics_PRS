@@ -118,7 +118,7 @@ conda activate snakemake7
 
 SAMPLESHEET="csv/gwas_list.csv"
 CONFIGFILE="config/config_cohort.yaml"
-SNAKEFILE="workflow/snakemake_harmonised.smk"
+SNAKEFILE="workflow/snakemake_111226.smk"
 
 snakemake -np -s "$SNAKEFILE" --configfile "$CONFIGFILE" --config "samplesheet=$SAMPLESHEET" 
 ```
@@ -129,7 +129,7 @@ Sometimes internet access from compute-nodes is limited, so it's safer to instal
 ```{bash}
 SAMPLESHEET="csv/gwas_list.csv"
 CONFIGFILE="config/config_cohort.yaml"
-SNAKEFILE="workflow/snakemake_harmonised.smk"
+SNAKEFILE="workflow/snakemake_111226.smk"
 
 conda activate snakemake7
 
@@ -163,7 +163,7 @@ snakemake \
 SAMPLESHEET="csv/gwas_list.csv" #updated with your paths
 CONFIGFILE="config/config_cohort.yaml" #updated with your paths
 
-SNAKEFILE="workflow/snakemake_harmonised.smk" #keep
+SNAKEFILE="workflow/snakemake_111226.smk" #keep
 
 if [[ ! -f "$SAMPLESHEET" ]]; then
   echo "ERROR: Samplesheet does not exist: $SAMPLESHEET"
